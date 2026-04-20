@@ -1,0 +1,73 @@
+{
+    "name": "My workflow",
+    "nodes": [
+        {
+            "parameters": {
+                "chatId": "8753580635",
+                "text": "=\n \n📩  Новая заявка!\n\n{{ JSON.stringify($json.body, null, 2) }}\n\n",
+                "additionalFields": {}
+            },
+            "type": "n8n-nodes-base.telegram",
+            "typeVersion": 1.2,
+            "position": [
+                192,
+                0
+            ],
+            "id": "c8584f45-7d7a-4050-8785-30fd99fd5fc5",
+            "name": "Send a text message",
+            "webhookId": "be280ea6-e994-488a-b064-60f47d907d82",
+            "credentials": {
+                "telegramApi": {
+                    "id": "r4KN5eoaLre0UIZk",
+                    "name": "Telegram account 3"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "httpMethod": "POST",
+                "path": "9286a1e8-00da-4777-8ee8-11d0c06192bc",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 2.1,
+            "position": [
+                0,
+                0
+            ],
+            "id": "efd3c202-be3e-4305-b259-d61129e095b5",
+            "name": "Webhook",
+            "webhookId": "9286a1e8-00da-4777-8ee8-11d0c06192bc"
+        }
+    ],
+    "pinData": {},
+    "connections": {
+        "Webhook": {
+            "main": [
+                [
+                    {
+                        "node": "Send a text message",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "active": true,
+    "settings": {
+        "executionOrder": "v1",
+        "binaryMode": "separate",
+        "availableInMCP": false,
+        "timeSavedMode": "fixed",
+        "callerPolicy": "workflowsFromSameOwner",
+        "saveDataErrorExecution": "all"
+    },
+    "versionId": "e8588caf-b621-4c18-8a33-01c9f9872f49",
+    "meta": {
+        "templateCredsSetupCompleted": true,
+        "instanceId": "34f891c0bb162fae442421c080ffce5de27bf67b47d19bc722a111082a57c298"
+    },
+    "id": "x_u7v-6BqMMjoESQfgNQC",
+    "tags": []
+}
